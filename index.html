@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RVNL Countdown</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+
+
+background:
+linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.18)),
+url("https://www.bizarexpedition.com/_next/image?url=%2Fapi%2Fuploads%2Fblogdetail%2Ffile-1774333979884.jpg&w=1920&q=75");
+
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+height:110vh;
+
+
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+
+width:95%;
+text-align:center;
+
+}
+
+.header{
+
+display:flex;
+justify-content:center;
+align-items:center;
+gap:40px;
+
+margin-bottom:90px;
+
+}
+
+.header img{
+
+width:80px;
+margin-bottom:-75px;
+
+
+}
+
+.header h1{
+
+font-size:45px;
+font-weight:bold;
+color:#000;
+margin-bottom:-75px;
+
+
+}
+
+.timeline{
+
+font-size:45px;
+font-weight:bold;
+color:#000;
+
+margin-bottom:25px;
+text-align:left;
+    padding-left:60px; 
+
+}
+
+.countdown{
+
+display:flex;
+justify-content:center;
+gap:35px;
+margin-bottom:45px;
+
+}
+
+.timebox{
+
+background:white;
+padding:30px;
+width:220px;
+
+border-radius:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.35);
+
+}
+
+.number{
+
+font-size:65px;
+font-weight:bold;
+color:#000;
+
+}
+
+.seconds{
+    animation:slideSecond 1s linear infinite;
+}
+
+@keyframes slideSecond{
+
+0%{
+transform:translateY(-15px);
+opacity:.3;
+}
+
+50%{
+transform:translateY(0px);
+opacity:1;
+}
+
+100%{
+transform:translateY(15px);
+opacity:.3;
+}
+
+}
+
+.label{
+
+font-size:28px;
+font-weight:bold;
+margin-top:10px;
+color:#000;
+
+}
+
+.heading{
+
+font-size:62px;
+font-weight:bold;
+color:YELLOW;
+
+margin-bottom:70px;
+
+}
+
+.cards{
+
+display:flex;
+justify-content:center;
+gap:40px;
+
+flex-wrap:wrap;
+
+}
+
+.card{
+
+background:white;
+width:420px;
+padding:30px;
+
+border-radius:20px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.3);
+
+display:flex;
+align-items:center;
+gap:20px;
+
+}
+
+.card img{
+
+width:80px;
+height:80px;
+object-fit:contain;
+
+}
+
+.card span{
+
+font-size:28px;
+font-weight:bold;
+color:#000;
+text-align:left;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<img src="rvnl_logo.jpg">
+
+<h1>RAIL VIKAS NIGAM LIMITED</h1>
+
+</div>
+<div class="timeline-row">
+
+<div class="timeline">
+
+</div>
+
+<div class="countdown">
+
+<div class="timebox">
+<div class="number" id="days">000</div>
+<div class="label">Days</div>
+</div>
+
+<div class="timebox">
+<div class="number" id="hours">00</div>
+<div class="label">Hours</div>
+</div>
+
+<div class="timebox">
+<div class="number" id="minutes">00</div>
+<div class="label">Minutes</div>
+</div>
+
+<div class="timebox">
+<div class="number" id="seconds">00</div>
+<div class="label">Seconds</div>
+</div>
+
+</div>
+
+<div class="heading">
+Time Left for Train from Rishikesh to Karnaprayag
+</div>
+
+<div class="cards">
+
+<div class="card">
+
+<img src="calender.png">
+
+<span>
+Target Date<br>
+26 January 2028
+</span>
+
+</div>
+
+<div class="card">
+
+<img src="arrow.png">
+
+<span>
+Rishikesh → Karnaprayag
+</span>
+
+</div>
+
+<div class="card">
+
+<img src="rvnl_logo.jpg">
+
+<span>
+Project Under Construction
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const targetDate = new Date("January 26, 2028 00:00:00").getTime();
+
+function countdown(){
+
+const now = new Date().getTime();
+
+const distance = targetDate-now;
+
+const days=Math.floor(distance/(1000*60*60*24));
+
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+
+const seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("days").innerHTML=days;
+document.getElementById("hours").innerHTML=hours;
+document.getElementById("minutes").innerHTML=minutes;
+document.getElementById("seconds").innerHTML=seconds;
+
+}
+
+setInterval(countdown,1000);
+
+countdown();
+
+</script>
+
+</body>
+</html>
